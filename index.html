@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 Coding Assignment</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    #output {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 20px;
+      border-radius: 5px;
+      font-family: "Courier New", Courier, monospace;
+      white-space: pre-wrap;
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .status {
+      font-weight: bold;
+      color: #27ae60;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Module 4 Assignment Solution</h1>
+    <p>This page executes the logic for the "Hello/Goodbye" assignment. The results are printed to the <strong>Browser Console</strong> (F12) and shown in the box below.</p>
+    
+    <div class="status">Execution Log:</div>
+    <div id="output">Initializing script...</div>
+  </div>
+
+  <script>
+    // Helper function to mirror console logs to the UI
+    const outputDiv = document.getElementById('output');
+    outputDiv.innerHTML = "";
+    function uiLog(msg) {
+      console.log(msg);
+      outputDiv.innerHTML += msg + "\n";
+    }
+
+    /* --- STEP 2: SpeakHello.js Content (Wrapped in IIFE) --- */
+    (function (window) {
+      var helloSpeaker = {};
+      var speakWord = "Hello";
+      
+      helloSpeaker.speak = function (name) {
+        uiLog(speakWord + " " + name);
+      };
+
+      window.helloSpeaker = helloSpeaker;
+    })(window);
+
+
+    /* --- STEP 3: SpeakGoodBye.js Content (Wrapped in IIFE) --- */
+    (function (window) {
+      var byeSpeaker = {};
+      var speakWord = "Good Bye";
+      
+      byeSpeaker.speak = function (name) {
+        uiLog(speakWord + " " + name);
+      };
+
+      window.byeSpeaker = byeSpeaker;
+    })(window);
+
+
+    /* --- STEP 1: script.js Logic --- */
+    (function () {
+      var names = ["Yaakov", "John", "Jen", "Jason", "Paul", "Frank", "Larry", "Paula", "Laura", "Jim"];
+
+      // Loop over the names array and say either 'Hello' or 'Good Bye'
+      // using the 'speak' method or 'helloSpeaker' or 'byeSpeaker' objects.
+      for (var i = 0; i < names.length; i++) {
+
+        // Retrieve the first letter of the current name
+        var firstLetter = names[i].charAt(0).toLowerCase();
+
+        // Compare the 'firstLetter' to the string 'j'
+        if (firstLetter === 'j') {
+          byeSpeaker.speak(names[i]);
+        } else {
+          helloSpeaker.speak(names[i]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
